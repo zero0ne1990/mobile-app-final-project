@@ -1,36 +1,9 @@
-# Plant Shelf
+# mobile-app-final-project
 
-A Flutter app that tells you which of your plants need water today.
+This is my final mobile application project in the mobile application subject. I did my best. It wasn't much, but I didn't have enough time for it, so this is my final result. Hope you like it.
 
-## Features
-- Shelf of plants in a grid, each marked WATER or WAIT
-- Today's temperature for your location
-- Plant details: last watered date and watering interval
-- Add, water and delete plants; data stays after closing the app
+The idea, simply, is that instead of interrupting your time while watching reels and playing Subway Surfers on your phone to check your plants, you can just check your plants (if they need water) directly from your phone according to the weather around you. You can add and delete plants (Fern, Herb or Cactus), open one to see its details, and mark it as watered. Each plant shows a WATER or WAIT badge. Plants are saved in a local Hive database (hive_ce_flutter), and the day's highest temperature comes from the Open-Meteo forecast API, which needs no API key. If the device location isn't available, the app uses Baghdad's weather. To run it, install Flutter (Dart 3.13.5 or newer), clone the repository, open the project folder and run the commands below. An internet connection is needed for the weather.
 
-## Database
-Hive, a local NoSQL database, through the `hive_ce_flutter` package. One box,
-`plants`; each record holds `name`, `type`, `lastWatered`. It works on web
-(IndexedDB) and Android. Code: `lib/database/plant_database.dart`.
+flutter pub get flutter run -d edge
 
-## API
-[Open-Meteo](https://open-meteo.com/) forecast API (no API key). The app sends
-latitude and longitude and reads today's maximum temperature from the JSON
-response. If location is unavailable, Baghdad coordinates are used.
-Code: `lib/services/weather_service.dart`.
-
-## OOP
-- Abstraction: `Plant` is an abstract class
-- Inheritance: `Fern`, `Herb`, `Cactus` extend `Plant`
-- Polymorphism: each type has its own `daysBetweenWatering`
-- Encapsulation: `_lastWatered` is private and changes only through `water()`
-
-The watering intervals are simple example rules, not gardening advice.
-
-## Setup
-1. Install Flutter and Android Studio.
-2. Run `flutter pub get`.
-3. Run in the browser: `flutter run -d edge` (the port is fixed in `web_dev_config.yaml`)
-   (or `flutter run` with an Android emulator or phone).
-
-Keep the same web port: the browser stores data per address.
+I don't hide that I used AI to help me build it, and I'm ashamed of that, but that's what I could do in the amount of time I had.
