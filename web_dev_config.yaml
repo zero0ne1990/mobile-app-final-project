@@ -1,0 +1,3 @@
+# Fixed port, so the browser keeps the saved plants between runs.
+server:
+  port: 5000
